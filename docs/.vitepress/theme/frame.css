@@ -34,6 +34,40 @@ html.dark {
   --color-selection-background: color-mix(in srgb, var(--color-handwritten-accent) 32%, transparent);
 }
 
+/* Keep the page scrollbar in sync with the site's light/dark palette. */
+html {
+  scrollbar-color: var(--color-text-secondary) var(--color-background);
+  scrollbar-width: thin;
+}
+
+/* Chromium/Safari support rectangular thumbs and hover feedback. */
+@supports selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: auto;
+    scrollbar-width: auto;
+  }
+
+  html::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  html::-webkit-scrollbar-track,
+  html::-webkit-scrollbar-corner {
+    background: var(--color-background);
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background: var(--color-text-secondary);
+    border: 3px solid var(--color-background);
+    border-radius: 0;
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-primary);
+  }
+}
+
 /* Apply to all selectable text, including links and syntax-highlighted code. */
 ::selection {
   background-color: var(--color-selection-background);
