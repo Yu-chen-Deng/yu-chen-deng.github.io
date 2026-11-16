@@ -11,6 +11,9 @@ html {
   --color-text-secondary: #AFAEA9;
   --color-background: #ffffff;
   --color-divider: #e0e0e0;
+  /* Match the handwritten author underline's warm amber palette. */
+  --color-handwritten-accent: #e9ab30;
+  --color-selection-background: color-mix(in srgb, var(--color-handwritten-accent) 28%, transparent);
   --line-primary: 4px;
   --line-secondary: 2px;
   --margin-l-0: 24px;
@@ -28,6 +31,14 @@ html.dark {
   --color-text-secondary: #7D7C78;
   --color-background: #1c1c1c;
   --color-divider: #3a3a3a;
+  --color-selection-background: color-mix(in srgb, var(--color-handwritten-accent) 32%, transparent);
+}
+
+/* Apply to all selectable text, including links and syntax-highlighted code. */
+::selection {
+  background-color: var(--color-selection-background);
+  color: var(--color-text-primary);
+  text-shadow: none;
 }
 
 body {
