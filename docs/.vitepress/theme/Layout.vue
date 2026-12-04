@@ -2,6 +2,7 @@
 import { useData, useRoute, withBase } from 'vitepress'
 import { computed, ref, onMounted } from 'vue'
 import ContextMenu from './components/ContextMenu.vue'
+import TextSizeControl from './components/TextSizeControl.vue'
 
 const { site, theme, page } = useData()
 const route = useRoute()
@@ -62,9 +63,10 @@ const toggleMenu = () => {
             </a>
           </div>
           
-          <div id="menu-btn" class="menu-btn" @click="toggleMenu">
-            {{ isMenuOpen ? '▲' : 'Menu' }}
-          </div>
+          <button id="menu-btn" class="menu-btn" type="button" aria-label="Menu" :aria-expanded="isMenuOpen" @click="toggleMenu">
+            <span class="menu-btn-label" aria-hidden="true">{{ isMenuOpen ? '▲' : 'Menu' }}</span>
+            <span class="menu-btn-icon" aria-hidden="true"></span>
+          </button>
 
           <nav class="site-nav">
             <ul class="menu-list" :class="{ active: isMenuOpen }">
@@ -73,6 +75,7 @@ const toggleMenu = () => {
               </li>
             </ul>
           </nav>
+          <TextSizeControl />
         </div>
       </div>
     </header>

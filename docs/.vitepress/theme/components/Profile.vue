@@ -16,11 +16,7 @@ const switchLanguage = (lang) => {
 </script>
 
 <template>
-  <div class="profile">
-    <div class="profile-image" v-if="data.image">
-      <img :src="data.image" alt="profile_cover">
-    </div>
-
+  <div class="profile" :class="{ 'profile-with-cover': data.image }">
     <div class="post-content profile-content">
       <div class="profile-title">
         <span v-if="currentLang === 'en'">{{ data.title }}</span>
@@ -45,6 +41,14 @@ const switchLanguage = (lang) => {
         </template>
       </div>
     </div>
+
+    <div v-if="$slots.default" class="profile-extra">
+      <slot />
+    </div>
+
+    <div v-if="data.image" class="profile-image">
+      <img :src="data.image" alt="Black-and-white photograph by a lake">
+    </div>
   </div>
 </template>
 
@@ -53,30 +57,36 @@ const switchLanguage = (lang) => {
 .profile {
   margin-top: 56px; /* $margin-primary */
   padding-bottom: 12px; /* $margin-m-1 */
-  display: flex;
-  flex-direction: row-reverse; /* 关键：反向排列，让第一个子元素(图片)去右边 */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   border-bottom: 1px solid var(--color-divider);
-  gap: 3%; /* 控制图片和文字的间距 */
+  gap: 20px;
 }
 
-/* 内容区域 */
-.profile-content {
-  width: 100%;
-  margin: 0;
-  /* margin: 0 $margin-l-0 0 0;  flex gap 替代了 margin */
+.profile-with-cover {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 35%);
+  column-gap: clamp(12px, 3vw, 28px);
 }
 
-/* 图片区域 */
 .profile-image {
-  width: 40%;
-  flex-shrink: 0; /* 防止图片被压缩 */
+  grid-area: 1 / 2;
+  align-self: stretch;
+  position: relative;
+}
+
+.profile-extra {
+  grid-column: 1 / -1;
 }
 
 .profile-image img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
-  border-radius: 2px; /* 可选：稍微圆角 */
+  border-radius: 2px;
+  object-fit: cover;
 }
 
 /* 标题样式 - 还原 text-style(heading-h1) */
@@ -111,7 +121,6 @@ const switchLanguage = (lang) => {
 .profile-body {
   font-size: 1rem;
   line-height: 1.6;
-  margin-bottom: 32px; /* $margin-l-1 */
 }
 
 /* 针对正文内部 p 标签的样式 */
@@ -140,20 +149,23 @@ const switchLanguage = (lang) => {
   border-bottom: 1px solid currentColor;
 }
 
-/* 移动端适配 - 还原 @media (max-width: 480px) */
-@media (max-width: 600px) {
-  .profile {
-    flex-wrap: wrap;
-    flex-direction: row; /* 移动端恢复正常顺序，或者保持 row-reverse 看效果 */
+@media (max-width: 688px) and (orientation: portrait) {
+  .profile-with-cover {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
   }
 
   .profile-image {
-    width: 100%;
-    margin-bottom: 16px;
+    display: none;
   }
 
-  .profile-content {
-    width: 100%;
+  .profile-title {
+    flex-direction: row;
+    gap: 4px 10px;
+  }
+
+  .switch-lang {
+    white-space: nowrap;
   }
 }
 </style>

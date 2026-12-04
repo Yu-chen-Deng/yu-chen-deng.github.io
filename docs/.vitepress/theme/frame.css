@@ -13,7 +13,6 @@ html {
   --color-divider: #e0e0e0;
   /* Match the handwritten author underline's warm amber palette. */
   --color-handwritten-accent: #e9ab30;
-  --color-selection-background: color-mix(in srgb, var(--color-handwritten-accent) 28%, transparent);
   --line-primary: 4px;
   --line-secondary: 2px;
   --margin-l-0: 24px;
@@ -23,7 +22,7 @@ html {
   --font-family-body: 'Inter', sans-serif;
 
   /* 基础字号还原 */
-  font-size: 18px;
+  font-size: var(--site-font-size, 18px);
 }
 
 html.dark {
@@ -31,7 +30,6 @@ html.dark {
   --color-text-secondary: #7D7C78;
   --color-background: #1c1c1c;
   --color-divider: #3a3a3a;
-  --color-selection-background: color-mix(in srgb, var(--color-handwritten-accent) 32%, transparent);
 }
 
 /* Keep the page scrollbar in sync with the site's light/dark palette. */
@@ -70,9 +68,14 @@ html {
 
 /* Apply to all selectable text, including links and syntax-highlighted code. */
 ::selection {
-  background-color: var(--color-selection-background);
-  color: var(--color-text-primary);
+  background-color: #000;
+  color: #fff;
   text-shadow: none;
+}
+
+html.dark ::selection {
+  background-color: #fff;
+  color: #000;
 }
 
 body {
@@ -80,6 +83,7 @@ body {
   background-color: var(--color-background);
   color: var(--color-text-primary);
   font-family: var(--font-family-body);
+  letter-spacing: var(--site-letter-spacing, normal);
   transition: background-color 0.3s, color 0.3s;
 }
 
@@ -119,7 +123,6 @@ a {
 /* --- 响应式断点 (还原 media.styl) --- */
 
 @media (max-width: 1600px) {
-  html { font-size: 18px; }
   .flex-container { width: 800px; }
   .personal-info {
     width: calc((100vw - 800px) / 2);
@@ -128,7 +131,6 @@ a {
 }
 
 @media (max-width: 1250px) {
-  html { font-size: 18px; }
   .flex-container { width: 640px; }
   .personal-info {
     width: calc((100vw - 640px) / 2);
@@ -151,10 +153,6 @@ a {
     padding-left: 24px;
     padding-right: 24px;
   }
-  
-  /* 移动端如果有需要显示 personal-info 的话，通常会改为流式布局，
-     但在原版 media.styl 中它在 1100px 以下就被隐藏了。
-     如果你希望移动端显示，需要在这里重写 display: block 和 position: static */
 }
 
 
@@ -238,10 +236,10 @@ a {
 .mask-border::before {
   content: '';
   width: 100%;
-  height: 100vh;
-  border: var(--line-primary) solid var(--color-text-primary);
+  height: calc(100vh - var(--frame-top-gap, 0px));
+  border: var(--line-secondary) solid var(--color-text-primary);
   position: fixed;
-  top: 0;
+  top: var(--frame-top-gap, 0px);
   left: 0;
   pointer-events: none;
   z-index: 100;
@@ -273,8 +271,12 @@ a {
 
 .header-inner {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  column-gap: 12px;
+}
+
+.site-brand-container {
+  margin-inline-end: auto;
 }
 
 .site-brand {
@@ -323,14 +325,22 @@ a {
 }
 
 /* Mobile Menu Button */
-#menu-btn { display: none; }
+#menu-btn {
+  display: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.menu-btn-icon { display: none; }
 
 @media (max-width: 688px) {
   :root { --margin-primary: 1px; }
   .header-inner { flex-wrap: wrap; }
-  #menu-btn { display: block !important; width: 50%; text-align: right; cursor: pointer; }
-  .site-brand-container { width: 50%; }
-  .site-nav { width: 100%; }
+  #menu-btn { display: block; cursor: pointer; }
+  .site-nav { order: 1; width: 100%; }
   .menu-list {
     height: 0; overflow: hidden; flex-direction: column; gap: 0;
     transition: height 0.3s ease; text-align: right;
@@ -338,6 +348,80 @@ a {
   .menu-list.active { height: auto; margin-top: 12px; padding-bottom: 12px;}
   .menu-item { margin-top: 8px; }
   .menu-item::after { display: none; }
+  #menu-btn[aria-expanded="false"] .menu-btn-label { display: none; }
+
+  #menu-btn[aria-expanded="false"] .menu-btn-icon {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 18px;
+    height: 14px;
+    border-block: 2px solid currentColor;
+    background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+    vertical-align: middle;
+  }
+}
+
+@media (orientation: portrait) {
+  .mask-border { --frame-top-gap: 1px; }
+
+  .header {
+    padding-top: var(--margin-l-1);
+  }
+
+  .header .menu-list.active { padding-bottom: 0; }
+}
+
+@media (orientation: portrait) and (max-width: 688px) {
+  .flex-container {
+    width: 100%;
+    padding-inline: 1em;
+  }
+
+  .personal-info {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 16px 0 0;
+  }
+
+  .personal-info-image,
+  .personal-info-img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .personal-info-image {
+    flex-shrink: 0;
+  }
+
+  .personal-info-link {
+    width: auto;
+    margin-top: 0;
+    font-size: 0.875rem;
+  }
+
+  .personal-info-link-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  .personal-info .link-item {
+    margin-bottom: 0;
+    padding-left: 22px;
+  }
+
+  .personal-info .link-item a {
+    display: block;
+    padding-block: 4px;
+  }
+
+  .personal-info + .profile {
+    margin-top: 12px;
+  }
 }
 
 .profile + .profile {

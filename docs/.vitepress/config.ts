@@ -1,6 +1,8 @@
 import { defineConfig } from 'vitepress'
+import { tailscaleDevAccess } from './tailscale-dev.mjs'
 
 export default defineConfig({
+  vite: { plugins: [tailscaleDevAccess()] },
   title: "Yuchen Deng", // 对应 site_brand_name
   description: "About me - Yuchen Deng",
 

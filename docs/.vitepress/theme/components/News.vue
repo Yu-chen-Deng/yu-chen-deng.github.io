@@ -1,16 +1,24 @@
 <script setup>
+import { computed } from 'vue'
 import newsData from '../../../data/news.json'
-defineProps({
+
+const props = defineProps({
   // 可选：限制显示条数
   limit: {
     type: Number,
     default: 0
   }
 })
+
+const displayedNews = computed(() => {
+  const visibleNews = newsData.filter(item => item.hidden !== true)
+  const withinLimit = new Set(props.limit ? visibleNews.slice(0, props.limit) : visibleNews)
+  return newsData.filter(item => item.hidden === true || withinLimit.has(item))
+})
 </script>
 
 <template>
-  <div class="profile news-section">
+  <div v-show="displayedNews.some(item => item.hidden !== true)" class="profile news-section">
     <div class="post-content profile-content">
       <div class="profile-title">
         <span>News</span>
@@ -20,7 +28,8 @@ defineProps({
         <div class="news-scroll">
         <ul class="news-list">
           <li
-            v-for="(item, index) in (limit ? newsData.slice(0, limit) : newsData)"
+            v-for="(item, index) in displayedNews"
+            v-show="item.hidden !== true"
             :key="index"
             class="news-item"
           >

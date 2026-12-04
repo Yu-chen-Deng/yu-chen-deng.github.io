@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12",
+    "hidden": true,
+    "content": "Works on embodied optical system and scene editing in projection. Congrats to Yuqiao/Ziheng!"
+  },
+  {
     "date": "2026-02",
     "content": "A work on online reconstruction accepted by CVPR 2026. Congrats to Shunkai!"
   },

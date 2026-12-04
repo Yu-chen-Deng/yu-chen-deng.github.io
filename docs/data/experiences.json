@@ -1,0 +1,22 @@
+[
+  {
+    "id": "swu",
+    "column": "left",
+    "name": "Southwest University",
+    "logo": "/logo_swu.png",
+    "roundLogo": true,
+    "hidden": false,
+    "date": "Sep 2023 - Present",
+    "description": "B.E. in Network Engineering"
+  },
+  {
+    "id": "rimbot",
+    "column": "right",
+    "name": "RIMBOT",
+    "roundLogo": false,
+    "hidden": true,
+    "logo": "/logo_rimbot.png",
+    "date": "Nov 2026 - Present",
+    "description": "Research Scientist Intern"
+  }
+]
