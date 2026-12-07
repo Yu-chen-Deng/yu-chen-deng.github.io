@@ -49,6 +49,7 @@
     "home": true, 
     "links": {
       "Project Page": "https://shunkaizhou.github.io/online3r-1.0/",
+      "Code": "https://github.com/ShunkaiZhou/Online3R",
       "Arxiv": "https://arxiv.org/abs/2604.09480"
     },
     "summary": "We improve accuracy and reduce drift by combining local and global geometric consistency losses."
